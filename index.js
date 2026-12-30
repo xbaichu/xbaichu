@@ -62,7 +62,7 @@ const createQuoteSvg = ({ quote, author }) => {
 	return `<svg width="720" height="${height}" viewBox="0 0 720 ${height}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
 	<title id="title">Random quote</title>
 	<desc id="desc">${escapeXml(`${quote} - ${author}`)}</desc>
-	<rect width="720" height="${height}" rx="15" fill="#000000" />
+	<rect width="720" height="${height}" rx="8" fill="#000000" />
 	<text text-anchor="middle" fill="${quoteTextColor}" font-family="${quoteFontFamily}" font-size="${quoteFontSize}" font-weight="700">
 ${quoteLines}
 	</text>
