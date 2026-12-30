@@ -62,11 +62,43 @@ const createQuoteSvg = ({ quote, author }) => {
 	return `<svg width="720" height="${height}" viewBox="0 0 720 ${height}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
 	<title id="title">Random quote</title>
 	<desc id="desc">${escapeXml(`${quote} - ${author}`)}</desc>
+	<style>
+		@media (prefers-reduced-motion: reduce) {
+			.quote-shiny { fill: ${quoteTextColor}; }
+			.quote-glint { display: none; }
+		}
+	</style>
+	<defs>
+		<linearGradient id="quote-shine" gradientUnits="userSpaceOnUse" x1="-260" y1="0" x2="0" y2="56">
+			<stop offset="0%" stop-color="#d4d4dc" />
+			<stop offset="30%" stop-color="#e6e6ee" />
+			<stop offset="50%" stop-color="#ffffff" />
+			<stop offset="70%" stop-color="#e6e6ee" />
+			<stop offset="100%" stop-color="#d4d4dc" />
+			<animate attributeName="x1" values="-260;-260;740;740" keyTimes="0;0.42;0.78;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+			<animate attributeName="x2" values="0;0;1000;1000" keyTimes="0;0.42;0.78;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+		</linearGradient>
+		<linearGradient id="quote-glint-grad" gradientUnits="userSpaceOnUse" x1="-220" y1="0" x2="-40" y2="56">
+			<stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+			<stop offset="34%" stop-color="#ffffff" stop-opacity="0.18" />
+			<stop offset="50%" stop-color="#ffffff" stop-opacity="1" />
+			<stop offset="66%" stop-color="#ffffff" stop-opacity="0.18" />
+			<stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+			<animate attributeName="x1" values="-220;-220;780;780" keyTimes="0;0.42;0.78;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+			<animate attributeName="x2" values="-40;-40;960;960" keyTimes="0;0.42;0.78;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+		</linearGradient>
+		<filter id="quote-glow" x="-10%" y="-40%" width="120%" height="180%">
+			<feGaussianBlur stdDeviation="2.6" />
+		</filter>
+	</defs>
 	<rect width="720" height="${height}" rx="8" fill="#000000" />
-	<text text-anchor="middle" fill="${quoteTextColor}" font-family="${quoteFontFamily}" font-size="${quoteFontSize}" font-weight="700">
+	<text class="quote-glint" text-anchor="middle" fill="url(#quote-glint-grad)" filter="url(#quote-glow)" font-family="${quoteFontFamily}" font-size="${quoteFontSize}" font-weight="700" opacity="0.75" aria-hidden="true">
 ${quoteLines}
 	</text>
-	<text x="50%" y="${authorY}" text-anchor="middle" fill="${quoteTextColor}" font-family="${quoteFontFamily}" font-size="18" font-weight="700">- 《${escapeXml(author)}》 -</text>
+	<text class="quote-shiny" text-anchor="middle" fill="url(#quote-shine)" font-family="${quoteFontFamily}" font-size="${quoteFontSize}" font-weight="700">
+${quoteLines}
+	</text>
+	<text class="quote-shiny" x="50%" y="${authorY}" text-anchor="middle" fill="url(#quote-shine)" font-family="${quoteFontFamily}" font-size="18" font-weight="700" opacity="0.88">- 《${escapeXml(author)}》 -</text>
 	<g transform="translate(8 ${height - 41})">
 		${baichuSvg}
 	</g>
