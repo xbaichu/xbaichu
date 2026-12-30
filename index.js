@@ -290,7 +290,7 @@ const createQuoteSvg = (quoteData, context) => {
 	</style>
 	<defs>
 		<clipPath id="card-clip">
-			<rect width="720" height="${height}" rx="8" />
+			<rect width="720" height="${height}" rx="4" />
 		</clipPath>
 		<clipPath id="theme-wipe">
 			<path d="${wipePath}" transform="translate(-${wipeOffset} 0)">
@@ -362,7 +362,7 @@ ${quoteLines}
 ${quoteLines}
 			</text>
 			<text x="50%" y="${authorY}" text-anchor="middle" fill="url(#quote-shine-light)" font-family="${quoteFontFamily}" font-size="18" font-weight="700" opacity="0.82">${escapeXml(attribution)}</text>
-			<rect x="0.5" y="0.5" width="719" height="${height - 1}" rx="7.5" fill="none" stroke="#e4e4e7" stroke-width="1" />
+			<rect x="0.5" y="0.5" width="719" height="${height - 1}" rx="3.5" fill="none" stroke="#e4e4e7" stroke-width="1" />
 		</g>
 
 		<!-- Monochrome layer: auto-inverts cleanly across the Dark/Light diagonal wipe -->

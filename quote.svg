@@ -1,6 +1,6 @@
 <svg width="720" height="280" viewBox="0 0 720 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" style="isolation: isolate">
 	<title id="title">Random quote</title>
-	<desc id="desc">“机不可失，时不再来。” - 《旧五代史·安重荣传》</desc>
+	<desc id="desc">“山重水复疑无路，柳暗花明又一村。” - 陆游《游山西村》</desc>
 	<style>
 		@media (prefers-reduced-motion: reduce) {
 			.quote-shiny-dark { fill: #ffffff; }
@@ -10,7 +10,7 @@
 	</style>
 	<defs>
 		<clipPath id="card-clip">
-			<rect width="720" height="280" rx="8" />
+			<rect width="720" height="280" rx="4" />
 		</clipPath>
 		<clipPath id="theme-wipe">
 			<path d="M0 0 L784 0 L720 280 L-64 280 Z" transform="translate(-790 0)">
@@ -84,12 +84,12 @@
 				</g>
 			</g>
 		<text class="quote-glint" text-anchor="middle" fill="url(#quote-glint-grad)" filter="url(#quote-glow)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="30" font-weight="700" opacity="0.75" aria-hidden="true">
-			<tspan x="50%" y="122">“机不可失，时不再来。”</tspan>
+			<tspan x="50%" y="122">“山重水复疑无路，柳暗花明又一村。”</tspan>
 		</text>
 		<text class="quote-shiny-dark" text-anchor="middle" fill="url(#quote-shine-dark)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="30" font-weight="700">
-			<tspan x="50%" y="122">“机不可失，时不再来。”</tspan>
+			<tspan x="50%" y="122">“山重水复疑无路，柳暗花明又一村。”</tspan>
 		</text>
-		<text class="quote-shiny-dark" x="50%" y="166" text-anchor="middle" fill="url(#quote-shine-dark)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="18" font-weight="700" opacity="0.88">- 《旧五代史·安重荣传》 -</text>
+		<text class="quote-shiny-dark" x="50%" y="166" text-anchor="middle" fill="url(#quote-shine-dark)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="18" font-weight="700" opacity="0.88">- 陆游《游山西村》 -</text>
 
 		<!-- Light theme wipe overlay with subtle Xuan paper grain -->
 		<g class="theme-light-layer" clip-path="url(#theme-wipe)">
@@ -115,10 +115,10 @@
 				</g>
 			</g>
 			<text text-anchor="middle" fill="url(#quote-shine-light)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="30" font-weight="700">
-			<tspan x="50%" y="122">“机不可失，时不再来。”</tspan>
+			<tspan x="50%" y="122">“山重水复疑无路，柳暗花明又一村。”</tspan>
 			</text>
-			<text x="50%" y="166" text-anchor="middle" fill="url(#quote-shine-light)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="18" font-weight="700" opacity="0.82">- 《旧五代史·安重荣传》 -</text>
-			<rect x="0.5" y="0.5" width="719" height="279" rx="7.5" fill="none" stroke="#e4e4e7" stroke-width="1" />
+			<text x="50%" y="166" text-anchor="middle" fill="url(#quote-shine-light)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="18" font-weight="700" opacity="0.82">- 陆游《游山西村》 -</text>
+			<rect x="0.5" y="0.5" width="719" height="279" rx="3.5" fill="none" stroke="#e4e4e7" stroke-width="1" />
 		</g>
 
 		<!-- Monochrome layer: auto-inverts cleanly across the Dark/Light diagonal wipe -->
