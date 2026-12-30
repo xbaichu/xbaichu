@@ -1,11 +1,15 @@
 import { readFileSync, writeFileSync } from "node:fs";
+
 const readSource = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
 const readDataUri = (name, mime) =>
 	`data:${mime};base64,${readFileSync(new URL(name, import.meta.url)).toString("base64")}`;
+
 const quoteSvgPath = new URL("quote.svg", import.meta.url);
 const websiteLabels = readSource("assets/website-labels.svg").trim();
 const baichuSvg = readSource("assets/baichu.svg").trim();
 const baichuSealDataUri = readDataUri("assets/baichu-seal.png", "image/png");
+
+const TIME_ZONE = "Asia/Ho_Chi_Minh";
 const quoteFontFamily = "KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif";
 const quoteTextColor = "#ffffff";
 const quoteFontSize = 30;
@@ -16,14 +20,194 @@ const defaultQuote = {
 	author: "Baiyuechu111",
 };
 
-const getQuote = () => {
+const bookAuthors = new Set([
+	"论语",
+	"周易",
+	"尚书",
+	"诗经",
+	"礼记",
+	"战国策",
+	"国语",
+	"管子",
+	"韩非子",
+	"汉乐府",
+	"后汉书",
+	"三国志",
+	"贞观政要",
+	"旧五代史",
+	"增广贤文",
+	"名贤集",
+	"警世贤文",
+]);
+
+const SOLAR_TERMS = [
+	"春分",
+	"清明",
+	"谷雨",
+	"立夏",
+	"小满",
+	"芒种",
+	"夏至",
+	"小暑",
+	"大暑",
+	"立秋",
+	"处暑",
+	"白露",
+	"秋分",
+	"寒露",
+	"霜降",
+	"立冬",
+	"小雪",
+	"大雪",
+	"冬至",
+	"小寒",
+	"大寒",
+	"立春",
+	"雨水",
+	"惊蛰",
+];
+
+const LUNAR_DAYS = [
+	"",
+	"初一",
+	"初二",
+	"初三",
+	"初四",
+	"初五",
+	"初六",
+	"初七",
+	"初八",
+	"初九",
+	"初十",
+	"十一",
+	"十二",
+	"十三",
+	"十四",
+	"十五",
+	"十六",
+	"十七",
+	"十八",
+	"十九",
+	"二十",
+	"廿一",
+	"廿二",
+	"廿三",
+	"廿四",
+	"廿五",
+	"廿六",
+	"廿七",
+	"廿八",
+	"廿九",
+	"三十",
+];
+
+const getSunEclipticLongitude = (date) => {
+	// Apparent solar ecliptic longitude in degrees [0, 360), accurate to < 0.01 deg (1900-2100)
+	const jd = date.getTime() / 86_400_000 + 2_440_587.5;
+	const n = jd - 2_451_545.0;
+	const L = (280.46 + 0.9856474 * n) % 360;
+	const g = (((357.528 + 0.9856003 * n) % 360) * Math.PI) / 180;
+	const lambda = L + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g);
+	return ((lambda % 360) + 360) % 360;
+};
+
+const getCalendarContext = (now = new Date()) => {
+	const vnParts = new Intl.DateTimeFormat("en-CA", {
+		timeZone: TIME_ZONE,
+		hour: "2-digit",
+		hourCycle: "h23",
+	}).formatToParts(now);
+	const hour = Number(vnParts.find((part) => part.type === "hour")?.value ?? 12);
+
+	const timeOfDay = hour >= 5 && hour < 12 ? "morning" : hour >= 12 && hour < 18 ? "afternoon" : "night";
+
+	const lambda = getSunEclipticLongitude(now);
+	const solarTerm = SOLAR_TERMS[Math.floor(lambda / 15) % 24];
+	const season =
+		lambda >= 315 || lambda < 45
+			? "spring"
+			: lambda < 135
+				? "summer"
+				: lambda < 225
+					? "autumn"
+					: "winter";
+
+	const lunarParts = new Intl.DateTimeFormat("zh-CN-u-ca-chinese", {
+		timeZone: TIME_ZONE,
+		year: "numeric",
+		month: "long",
+		day: "numeric",
+	}).formatToParts(now);
+
+	const yearName = lunarParts.find((part) => part.type === "yearName")?.value ?? "";
+	const rawMonth = lunarParts.find((part) => part.type === "month")?.value ?? "";
+	const monthLabel = rawMonth.replace("十一月", "冬月").replace("十二月", "腊月");
+	const dayNum = Number(lunarParts.find((part) => part.type === "day")?.value ?? 0);
+	const dayLabel = LUNAR_DAYS[dayNum] || "";
+
+	const inscription = [yearName, `${monthLabel}${dayLabel}`, solarTerm].filter(Boolean).join(" · ");
+
+	return { hour, timeOfDay, season, solarTerm, inscription };
+};
+
+const getPreviousQuoteText = () => {
+	try {
+		const existing = readFileSync(quoteSvgPath, "utf8");
+		const match = existing.match(/<desc id="desc">([^<]+)<\/desc>/);
+		if (!match) return null;
+		return match[1]
+			.replace(/&quot;/g, '"')
+			.replace(/&apos;/g, "'")
+			.replace(/&lt;/g, "<")
+			.replace(/&gt;/g, ">")
+			.replace(/&amp;/g, "&")
+			.split(" - ")[0]
+			.trim();
+	} catch {
+		return null;
+	}
+};
+
+const formatAttribution = ({ author, source }) => {
+	if (bookAuthors.has(author)) {
+		return source ? `- 《${author}·${source}》 -` : `- 《${author}》 -`;
+	}
+	if (source) {
+		return `- ${author}《${source}》 -`;
+	}
+	return `- ${author} -`;
+};
+
+const getQuote = (context) => {
 	try {
 		const data = readSource("quotes.json");
 		const quotes = JSON.parse(data);
-		if (quotes.length > 0) {
-			return quotes[Math.floor(Math.random() * quotes.length)] || defaultQuote;
+		if (!Array.isArray(quotes) || quotes.length === 0) return defaultQuote;
+
+		const previousQuote = getPreviousQuoteText();
+		const candidates = quotes.length > 1 && previousQuote
+			? quotes.filter((item) => item.quote !== previousQuote)
+			: quotes;
+		const pool = candidates.length > 0 ? candidates : quotes;
+
+		// Weight quotes matching current season or Vietnam time-of-day higher while keeping timeless classics in rotation
+		const weighted = [];
+		for (const item of pool) {
+			const tags = Array.isArray(item.tags) ? item.tags : [];
+			const matchesSeason = tags.includes(context.season);
+			const matchesTime = tags.includes(context.timeOfDay);
+			let weight = 1;
+			if (matchesSeason && matchesTime) {
+				weight = 5;
+			} else if (matchesSeason || matchesTime) {
+				weight = 3;
+			}
+			for (let i = 0; i < weight; i++) {
+				weighted.push(item);
+			}
 		}
-		return defaultQuote;
+
+		return weighted[Math.floor(Math.random() * weighted.length)] || defaultQuote;
 	} catch (err) {
 		console.error("Error reading quotes file:", err);
 		return defaultQuote;
@@ -49,7 +233,35 @@ const wrapText = (text, maxLineLength = 24) => {
 	return lines.length ? lines : [defaultQuote.quote];
 };
 
-const createQuoteSvg = ({ quote, author }) => {
+const createSealStamp = (isDark = false) => {
+	// Descending top-down stamp onto paper right as baichu brush finishes (t=0.57..0.65 of 6s loop)
+	const filterAttr = isDark ? ' filter="url(#seal-tone)"' : "";
+	const impactColor = isDark ? "#a82828" : "#c92a2a";
+
+	return `<g class="seal-stamp" transform="translate(680 38)">
+				<rect class="seal-impact" x="-18" y="-18" width="36" height="36" rx="3" fill="none" stroke="${impactColor}" stroke-width="1.3" opacity="0">
+					<animate attributeName="opacity" values="0;0;0.42;0;0" keyTimes="0;0.612;0.625;0.69;1" dur="6s" repeatCount="indefinite" />
+					<animateTransform attributeName="transform" type="scale" values="0.94;0.94;1.2;1.2" keyTimes="0;0.612;0.69;1" keySplines="0 0 1 1;0.16 1 0.3 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+				</rect>
+				<g class="seal-body">
+					<animate attributeName="opacity" values="0;0;0.88;1;1;0;0" keyTimes="0;0.57;0.612;0.62;0.84;0.92;1" dur="6s" repeatCount="indefinite" />
+					<g>
+						<animateTransform attributeName="transform" type="translate" values="0 -14;0 -14;0 1.2;0 0;0 0" keyTimes="0;0.57;0.615;0.65;1" keySplines="0 0 1 1;0.6 0 0.95 0.45;0.25 1 0.5 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+						<g>
+							<animateTransform attributeName="transform" type="scale" values="1.42;1.42;0.94;1;1" keyTimes="0;0.57;0.615;0.65;1" keySplines="0 0 1 1;0.6 0 0.95 0.45;0.25 1 0.5 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+							<g>
+								<animateTransform attributeName="transform" type="rotate" values="-5;-5;0.6;0;0" keyTimes="0;0.57;0.615;0.65;1" keySplines="0 0 1 1;0.6 0 0.95 0.45;0.25 1 0.5 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+								<use href="#baichu-seal-img" x="-18" y="-18"${filterAttr} />
+							</g>
+						</g>
+					</g>
+				</g>
+			</g>`;
+};
+
+const createQuoteSvg = (quoteData, context) => {
+	const { quote } = quoteData;
+	const attribution = formatAttribution(quoteData);
 	const lines = wrapText(quote);
 	const height = Math.max(280, 160 + lines.length * quoteLineHeight);
 	const quoteStartY = Math.round(height / 2 - (lines.length - 1) * (quoteLineHeight / 2) - 18);
@@ -58,7 +270,7 @@ const createQuoteSvg = ({ quote, author }) => {
 	const quoteLines = lines
 		.map(
 			(line, index) =>
-				`		<tspan x="50%" y="${quoteStartY + index * quoteLineHeight}">${escapeXml(line)}</tspan>`,
+				`			<tspan x="50%" y="${quoteStartY + index * quoteLineHeight}">${escapeXml(line)}</tspan>`,
 		)
 		.join("\n");
 
@@ -68,11 +280,12 @@ const createQuoteSvg = ({ quote, author }) => {
 
 	return `<svg width="720" height="${height}" viewBox="0 0 720 ${height}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" style="isolation: isolate">
 	<title id="title">Random quote</title>
-	<desc id="desc">${escapeXml(`${quote} - ${author}`)}</desc>
+	<desc id="desc">${escapeXml(`${quote} - ${attribution.replace(/^- | -$/g, "")}`)}</desc>
 	<style>
 		@media (prefers-reduced-motion: reduce) {
 			.quote-shiny-dark { fill: ${quoteTextColor}; }
-			.quote-glint, .theme-light-layer { display: none; }
+			.quote-glint, .theme-light-layer, .seal-impact { display: none; }
+			.seal-body { opacity: 1 !important; }
 		}
 	</style>
 	<defs>
@@ -122,33 +335,39 @@ const createQuoteSvg = ({ quote, author }) => {
 				<feFuncB type="linear" slope="0.85" />
 			</feComponentTransfer>
 		</filter>
+		<filter id="paper-grain" x="0%" y="0%" width="100%" height="100%">
+			<feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="7" />
+			<feColorMatrix type="saturate" values="0" />
+		</filter>
 		<image id="baichu-seal-img" href="${baichuSealDataUri}" width="36" height="36" preserveAspectRatio="xMidYMid meet" />
 	</defs>
 	<g clip-path="url(#card-clip)">
 		<!-- Dark theme base -->
 		<rect width="720" height="${height}" fill="#000000" />
-		<use href="#baichu-seal-img" x="662" y="20" filter="url(#seal-tone)" />
+		${createSealStamp(true)}
 		<text class="quote-glint" text-anchor="middle" fill="url(#quote-glint-grad)" filter="url(#quote-glow)" font-family="${quoteFontFamily}" font-size="${quoteFontSize}" font-weight="700" opacity="0.75" aria-hidden="true">
 ${quoteLines}
 		</text>
 		<text class="quote-shiny-dark" text-anchor="middle" fill="url(#quote-shine-dark)" font-family="${quoteFontFamily}" font-size="${quoteFontSize}" font-weight="700">
 ${quoteLines}
 		</text>
-		<text class="quote-shiny-dark" x="50%" y="${authorY}" text-anchor="middle" fill="url(#quote-shine-dark)" font-family="${quoteFontFamily}" font-size="18" font-weight="700" opacity="0.88">- 《${escapeXml(author)}》 -</text>
+		<text class="quote-shiny-dark" x="50%" y="${authorY}" text-anchor="middle" fill="url(#quote-shine-dark)" font-family="${quoteFontFamily}" font-size="18" font-weight="700" opacity="0.88">${escapeXml(attribution)}</text>
 
-		<!-- Light theme wipe overlay -->
+		<!-- Light theme wipe overlay with subtle Xuan paper grain -->
 		<g class="theme-light-layer" clip-path="url(#theme-wipe)">
 			<rect width="720" height="${height}" fill="#ffffff" />
-			<use href="#baichu-seal-img" x="662" y="20" />
+			<rect width="720" height="${height}" fill="#ffffff" filter="url(#paper-grain)" opacity="0.035" />
+			${createSealStamp()}
 			<text text-anchor="middle" fill="url(#quote-shine-light)" font-family="${quoteFontFamily}" font-size="${quoteFontSize}" font-weight="700">
 ${quoteLines}
 			</text>
-			<text x="50%" y="${authorY}" text-anchor="middle" fill="url(#quote-shine-light)" font-family="${quoteFontFamily}" font-size="18" font-weight="700" opacity="0.82">- 《${escapeXml(author)}》 -</text>
+			<text x="50%" y="${authorY}" text-anchor="middle" fill="url(#quote-shine-light)" font-family="${quoteFontFamily}" font-size="18" font-weight="700" opacity="0.82">${escapeXml(attribution)}</text>
 			<rect x="0.5" y="0.5" width="719" height="${height - 1}" rx="7.5" fill="none" stroke="#e4e4e7" stroke-width="1" />
 		</g>
 
-		<!-- Monochrome signature, brush, and footer links auto-invert cleanly across the wipe -->
+		<!-- Monochrome layer: auto-inverts cleanly across the Dark/Light diagonal wipe -->
 		<g style="mix-blend-mode: difference">
+			<text x="24" y="36" fill="#ffffff" font-family="${quoteFontFamily}" font-size="13" font-weight="700" letter-spacing="1.2" opacity="0.55">${escapeXml(context.inscription)}</text>
 			<g transform="translate(8 ${height - 41})">
 				${baichuSvg}
 			</g>
@@ -174,5 +393,6 @@ ${quoteLines}
 `;
 };
 
-const quoteData = getQuote();
-writeFileSync(quoteSvgPath, createQuoteSvg(quoteData), "utf8");
+const calendarContext = getCalendarContext();
+const quoteData = getQuote(calendarContext);
+writeFileSync(quoteSvgPath, createQuoteSvg(quoteData, calendarContext), "utf8");
