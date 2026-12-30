@@ -1,11 +1,12 @@
 <svg width="720" height="280" viewBox="0 0 720 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" style="isolation: isolate">
 	<title id="title">Random quote</title>
-	<desc id="desc">“山重水复疑无路，柳暗花明又一村。” - 陆游《游山西村》</desc>
+	<desc id="desc">“钟鼓馔玉不足贵，但愿长醉不复醒。” - 李白《将进酒》</desc>
 	<style>
 		@media (prefers-reduced-motion: reduce) {
 			.quote-shiny-dark { fill: #ffffff; }
-			.quote-glint, .theme-light-layer, .seal-impact { display: none; }
-			.seal-body { opacity: 1 !important; }
+			.quote-glint, .quote-reveal-flash, .theme-light-layer, .seal-impact { display: none; }
+			.seal-body, .quote-block, .author-block { opacity: 1 !important; mask: none !important; }
+			.quote-ink-focus { filter: none !important; }
 		}
 	</style>
 	<defs>
@@ -14,17 +15,27 @@
 		</clipPath>
 		<clipPath id="theme-wipe">
 			<path d="M0 0 L784 0 L720 280 L-64 280 Z" transform="translate(-790 0)">
-				<animateTransform attributeName="transform" type="translate" values="-790 0;-790 0;0 0;0 0;790 0" keyTimes="0;0.42;0.515;0.905;1" keySplines="0 0 1 1;0.65 0 0.35 1;0 0 1 1;0.65 0 0.35 1" calcMode="spline" dur="12s" repeatCount="indefinite" />
+				<animateTransform attributeName="transform" type="translate" values="-790 0;-790 0;0 0;0 0;790 0;790 0" keyTimes="0;0.425;0.495;0.925;0.995;1" keySplines="0 0 1 1;0.65 0 0.35 1;0 0 1 1;0.65 0 0.35 1;0 0 1 1" calcMode="spline" dur="12s" repeatCount="indefinite" />
 			</path>
 		</clipPath>
+		<linearGradient id="reveal-feather" x1="0%" y1="0%" x2="100%" y2="0%">
+			<stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+			<stop offset="82%" stop-color="#ffffff" stop-opacity="1" />
+			<stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+		</linearGradient>
+		<mask id="quote-reveal-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="280">
+			<rect x="0" y="0" width="920" height="280" fill="url(#reveal-feather)">
+				<animate attributeName="width" values="0;920;920;0;0" keyTimes="0;0.24;0.88;0.89;1" keySplines="0.22 1 0.36 1;0 0 1 1;0 0 1 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+			</rect>
+		</mask>
 		<linearGradient id="quote-shine-dark" gradientUnits="userSpaceOnUse" x1="-260" y1="0" x2="0" y2="56">
 			<stop offset="0%" stop-color="#d4d4dc" />
 			<stop offset="30%" stop-color="#e6e6ee" />
 			<stop offset="50%" stop-color="#ffffff" />
 			<stop offset="70%" stop-color="#e6e6ee" />
 			<stop offset="100%" stop-color="#d4d4dc" />
-			<animate attributeName="x1" values="-260;-260;740;740" keyTimes="0;0.42;0.78;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
-			<animate attributeName="x2" values="0;0;1000;1000" keyTimes="0;0.42;0.78;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+			<animate attributeName="x1" values="-260;-260;740;740" keyTimes="0;0.36;0.72;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+			<animate attributeName="x2" values="0;0;1000;1000" keyTimes="0;0.36;0.72;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
 		</linearGradient>
 		<linearGradient id="quote-shine-light" gradientUnits="userSpaceOnUse" x1="-260" y1="0" x2="0" y2="56">
 			<stop offset="0%" stop-color="#18181b" />
@@ -32,8 +43,8 @@
 			<stop offset="50%" stop-color="#8a8a96" />
 			<stop offset="70%" stop-color="#3f3f46" />
 			<stop offset="100%" stop-color="#18181b" />
-			<animate attributeName="x1" values="-260;-260;740;740" keyTimes="0;0.42;0.78;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
-			<animate attributeName="x2" values="0;0;1000;1000" keyTimes="0;0.42;0.78;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+			<animate attributeName="x1" values="-260;-260;740;740" keyTimes="0;0.36;0.72;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+			<animate attributeName="x2" values="0;0;1000;1000" keyTimes="0;0.36;0.72;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
 		</linearGradient>
 		<linearGradient id="quote-glint-grad" gradientUnits="userSpaceOnUse" x1="-220" y1="0" x2="-40" y2="56">
 			<stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
@@ -41,9 +52,22 @@
 			<stop offset="50%" stop-color="#ffffff" stop-opacity="1" />
 			<stop offset="66%" stop-color="#ffffff" stop-opacity="0.18" />
 			<stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-			<animate attributeName="x1" values="-220;-220;780;780" keyTimes="0;0.42;0.78;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
-			<animate attributeName="x2" values="-40;-40;960;960" keyTimes="0;0.42;0.78;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+			<animate attributeName="x1" values="-220;-220;780;780" keyTimes="0;0.36;0.72;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+			<animate attributeName="x2" values="-40;-40;960;960" keyTimes="0;0.36;0.72;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
 		</linearGradient>
+		<linearGradient id="quote-reveal-spark" gradientUnits="userSpaceOnUse" x1="-180" y1="0" x2="-40" y2="48">
+			<stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+			<stop offset="45%" stop-color="#ffffff" stop-opacity="0.95" />
+			<stop offset="70%" stop-color="#ffffff" stop-opacity="0.45" />
+			<stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+			<animate attributeName="x1" values="-180;740;740" keyTimes="0;0.24;1" keySplines="0.22 1 0.36 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+			<animate attributeName="x2" values="-40;880;880" keyTimes="0;0.24;1" keySplines="0.22 1 0.36 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+		</linearGradient>
+		<filter id="quote-ink-focus" x="-15%" y="-60%" width="130%" height="220%">
+			<feGaussianBlur stdDeviation="0">
+				<animate attributeName="stdDeviation" values="6;0;0;4.5;6;6" keyTimes="0;0.24;0.78;0.88;0.89;1" keySplines="0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+			</feGaussianBlur>
+		</filter>
 		<filter id="quote-glow" x="-10%" y="-40%" width="120%" height="180%">
 			<feGaussianBlur stdDeviation="2.6" />
 		</filter>
@@ -62,7 +86,7 @@
 		<image id="baichu-seal-img" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAOVBMVEXWICfWICfWICfWICfWICfWICfWICfWICfWICfWICfWICfWICfWICfWICfWICfWICfWICfWICfWICf+mWfTAAAAE3RSTlMBESIqToKcY6W/x0XP2OHed+jyPt7VmwAACvNJREFUaN61WomW66gODGYNi4H+/499VQI7cUJy+50z7Znuzo1jJLSUSiK323EppW6ra9NaG2uts+PyRt++XAofV7e3pZQP9xicc9bw9pa0Tsl7j3VjjjbEWPa95pIj/o+2NaP1dllFqWQMH7Ah2GZ9utzVYe9130uuxaVt21oIIdeca+e15xxiLjXbUGvZ8cGc8RO5UPOtNQu1tPZ45h6gJv6DRq6dIlQLeKDsPQfoGKAE9JV/Rq5f644bOcccsM0YmvcpGazhInbVd1zZGmzYNud80kptsCnue3WuH6lxkL3Rxgk2gfp8F5rDKLB/cA0ri4HnY5vSMAoegUo0maKdTqOkEGEneWkiNtSMefYylICWmv413iR1++rX5bsaWjm55aFmNFeH3f6Dq8GgDDjtTbP6EWUGxgz2EJH8L4Rp6xfv+tgz1zWIhKm/EuPDtSXCQFxZ2aAlivXX9Utc3Nehd88l4Es9vR0RMYx0Z/QIAvyhcBPaFwEGqprF+xAQFO4ikQ634KXXiQGRcqDWOmZRItsvlkph31cK+N6Ludl8ehiyLKIYFyIQIYpMSUOAy/bbDnIvKycYJJG9eXdY6NYqcwHZYF3TAYmrGc2ehsr+iwC/92jWO/hxMK89YsgWSVrAWkuIAaQfUcAjLWP45mRTekwr0+XYHQwfwjYFcAPNtMrlFNMjy5bwO92+OrnGpYkgAKZtOUwH2mCYYrZXcZmG9QQowscgVXoDmhvuFaGxvcVpZpxi/0MAYt5Q89jvI2ZYB+AJ8/7omTXjgg5AGxi3mWS2SyI0LnukAdzrjc1wvWR4Q33ATbzFvHhLI0B/KMBn1oqMagFY7ygZMZz+9vkHO1DA80NADlgx38f6hFfLCuIFaF+MTAhGQTBEQ0OwQQlpcGcp5XRYix0ZrhA0h4DoPIqSADK2bwHt0DPgdwN2p5fkqvXqeiVw3VBR3BmVxDSAwWEieAPQjBIFpRze3TYYAokA0G6hXnPZ3PsydJWLcVYaZZtOY9l0SMT+ZqbFYk3zrIPZs+zk3amLhXJZ5x4eyNMkLXFXG994ZLL3qJ8hGZQgj9pm4BImGor1BTATPrSOXVpk+tmPnbhTgMkD2XarJpji9c4g3hC7Fye0cmbPexlAtI71xk5gmCkAyMZEsKXBWRG4h+313RJe3d4vCzI/PmErKvgQkMZfH4/PMjJpfiaypicQoX0P+ABy4wp3wOBPFYI2Gp9Ng7mAYbRTABAORhmVFGEcQo3WkLOEa+GHKy2IiklIg8RMQDaBIhleSL821xMBSU+T4Q3QLvC57eCMRlAGVTrpF4PbiYPMY1QswmImNSN2gVG5A3tE1e3AARMLEwHQM9iPgu6oeqRSr9Eu8BNkYfyQzQkkUdi9lB5mKEglVaeAFCk/ujBiEMasoHaVXM68wB3KfKN5yB09lQKPMtQNP3bvR9xLrqjtQGO6B7SCIIAYRYiC9fYeSdGCvUa9rdF9wnBzP4p8Em9v+qA+CfrAOnjYDDRKytZuoZrN9/Tqg2A+VVBUxOnFQEnaHAGXjBAks1cI3hqjuJWK+NctXqNU0cmfiAYB+HAVk8cEd0SwQXOgtO27F2rJm7ngMwoNyJXhtTyjeXHZcFKAKeDIUS1cP4K3J66ppWZEVmzSy8tyPu89rgUQPc3zDnw5BHgGNaKOLk6jzvlB+xRp+kvHssc1EwB6xtNETuhR1icLsAw5NVbehDMOzsGO4grXZf/AlcyJptPJ5twBBKQzk2qYZE/ubj5cTT5Y2xLr9pOFaNlKO3ExxerPlwNisQMJFv3KvVLsfQXYZBJnKdX3Jn1CeljPqufSQGoxgAoU8iWxQEhz0wse3H8OIscAJeQ/avc0PKVOCys3RKLCvbI7j0YRPDAJ9yJfVtL61Scq36rQ98fe9RmxLY5YVmGUYmiW07u1iagkXXdinZMWNsdHxlgRUJ+Mm46Xxg2LqKPb9aG9WdxYLAx0RNuC/jnc2biYZ5oZGAe+hxUx1Efo6m+tpGZzjCRErUGu+1eKGUhNfQ//SU+5ymkRYH/+TICOIuDvduBrNaxN9o/WR9GoiTuI+m/WB6ligLq+pz9yQe13zVAq5o9cgJKBuK0fUPG3dniLEH0wELBCCsg/n+L0N8EFdri9zuZmuUEW7Kw0+89ZcF6AIPzbdCiP8UJowJzvB8ZyB3iJwrEW4GP7pwBDAHriTNo+2Ax2ID1F+fmQaSn80zcajSbJ4yEBaz4KtQIAE+Zyj2sBOixR8MkcprHH5Tw0+DFcuuRUqOJkVIi1AOWt/jZ/5RTFS/djyfPQkKHI2Wd3DMLQ8gcBmwhQW0paq/flAzjfQX80558FRPa5KG1hTEH02elzz41zWy8TZE7uZI7LmmWv4wrWxvIUZaCDgUw5P/E/UPwchVOZg0pqGZNyCtv3WmWgHGW6wEbfqEv0cDQ22wb2+iBTG030zD3sXl85FecP0hZxao3Vmx6LqNdSpdCkJOuE5aNLIRuUCVBE83naE2gdt8FMHr5/3uGezfdJYCeB2CxHGXUwKg6cz7QwuUqGIZjjemb4TQCIV7C5NDwOfqDDHDFJ1+bSIUA0986H5Vy15C847sAVgAthS/cIvoHmfbbEPh2+1lMAug5rlhX1SyUa5RbhqZMwKC8C0JfgH3pOBVQY44f0CKOXgjQFqGTeOJEXB6HvTVooH9r72ckztSag2nzuoC2VpImQaIint2bGiHToasZsWAvezFQ2cwo6SSOo092uBZiNJy/3YBcDNeqNNqRpoeRCOg8sSm6MejYZApKGLgcbW6guoHd3fjn4LmKi2rTwQxGg45gw2zqqsBrRw4axLZDIgT2j89drqM2it7UJAhznZvjVRlf1AFXjWXxsyW/NEEzTCV8fEwHu5A5s00g4GczZDdXATtQ+BlCa1BZF6LoDQmXNMe5fwhTdfBrD/1Z3cXJMJpaZbce0bWwf2fKUspy23neE3vboPle12A0nF+t2Ghwtl7d1rKPPlmYIQLt3QgVQN8M0gczDfaEzyBEJTsFoxiIiws68Yp90cn8544CTzTltlWGs3G/HUGa5Azl0UC7OsqYaxztt9CxnBZNTSY3O5wSd7Wk0BBN9rsltCGg8etNzzrmPz6dH4TQ2Sf8Yl6iGRvOLk+M825n1XgY8aUo6815zrpPcw0QvmVz0F0YxDqmMjXNSH2YbkJ7G3CLAhLLGZV3Kv2k3maJISJNxkeuZxz6tDOri0tim5l/welqYDanPbpvTgkf6WCYGh/fL0ZL/XWcCN3BypPxZxh6rSca1mNencL7nX3UmyeY9nkPDVh+4A+KS5IRlDTlA6t91JooD91mHmXrb0yFGkoHNerLkrd9+2yy5Mkb6yj7PDcANpdjldUIZ+/vmUM9JQ7qc6CUniBjL2plb+n/6ZzU9/hwvcK+Wk5v8X3WBoHbmOb6ymycg7T8ScDnehmmG5nbP4Q9acYBqHaiaOGv0vze44vc+FHFXfe2u+kk9W2xohqzhVz30fG79NEiSG1+O4CndW9cgNJwTJONZt/rhcPRKJOtyEkvyCu7uOSEzcnitk06JfzUP+uTAAH9qrbMzaWbyDjnUi3mH5gGFse5PAaV5TJPR4LJXqJEzssxzDX4NBA/tRQ4jgLo8gjmkjG9dWJ6RejZGaBP4NZVeyo52BdfV/c2S42zshfiAnMZ4xxN+6FV7ZsUFMcf7mm1KOloSqt14rnmXr+7I/cWRyXkYubQ+zOSlTdIfnlOb/nDvdvsfibZ4GgDT1+wAAAAASUVORK5CYII=" width="36" height="36" preserveAspectRatio="xMidYMid meet" />
 	</defs>
 	<g clip-path="url(#card-clip)">
-		<!-- Dark theme base -->
+		<!-- Dark theme base (上句 / first half) -->
 		<rect width="720" height="280" fill="#000000" />
 		<g class="seal-stamp" transform="translate(680 38)">
 				<rect class="seal-impact" x="-18" y="-18" width="36" height="36" rx="3" fill="none" stroke="#a82828" stroke-width="1.3" opacity="0">
@@ -83,15 +107,42 @@
 					</g>
 				</g>
 			</g>
-		<text class="quote-glint" text-anchor="middle" fill="url(#quote-glint-grad)" filter="url(#quote-glow)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="30" font-weight="700" opacity="0.75" aria-hidden="true">
-			<tspan x="50%" y="122">“山重水复疑无路，柳暗花明又一村。”</tspan>
-		</text>
-		<text class="quote-shiny-dark" text-anchor="middle" fill="url(#quote-shine-dark)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="30" font-weight="700">
-			<tspan x="50%" y="122">“山重水复疑无路，柳暗花明又一村。”</tspan>
-		</text>
-		<text class="quote-shiny-dark" x="50%" y="166" text-anchor="middle" fill="url(#quote-shine-dark)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="18" font-weight="700" opacity="0.88">- 陆游《游山西村》 -</text>
+		<g class="quote-block" mask="url(#quote-reveal-mask)">
+			<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.08;0.78;0.88;1" dur="6s" repeatCount="indefinite" />
+			<g class="quote-ink-focus" filter="url(#quote-ink-focus)">
+				<g>
+					<animateTransform attributeName="transform" type="translate" values="0 8;0 0;0 0;0 -4;0 8;0 8" keyTimes="0;0.24;0.78;0.88;0.89;1" keySplines="0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+				<text class="quote-glint" text-anchor="middle" fill="url(#quote-glint-grad)" filter="url(#quote-glow)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="30" font-weight="700" opacity="0.75" aria-hidden="true">
+					<animate attributeName="letter-spacing" values="6;0;0;3;6;6" keyTimes="0;0.24;0.78;0.88;0.89;1" keySplines="0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+					<tspan x="50%" y="122">“钟鼓馔玉不足贵”</tspan>
+				</text>
+				<text class="quote-reveal-flash" text-anchor="middle" fill="url(#quote-reveal-spark)" filter="url(#quote-glow)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="30" font-weight="700" opacity="0.9" aria-hidden="true">
+					<animate attributeName="letter-spacing" values="6;0;0;3;6;6" keyTimes="0;0.24;0.78;0.88;0.89;1" keySplines="0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+					<tspan x="50%" y="122">“钟鼓馔玉不足贵”</tspan>
+				</text>
+				<text class="quote-shiny-dark" text-anchor="middle" fill="url(#quote-shine-dark)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="30" font-weight="700">
+						<animate attributeName="letter-spacing" values="6;0;0;3;6;6" keyTimes="0;0.24;0.78;0.88;0.89;1" keySplines="0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+					<tspan x="50%" y="122">“钟鼓馔玉不足贵”</tspan>
+					</text>
+				</g>
+			</g>
+		</g>
+		<g class="author-block">
+			<animate attributeName="opacity" values="0;0;0.88;0.88;0;0" keyTimes="0;0.06;0.13;0.93;0.985;1" dur="12s" repeatCount="indefinite" />
+			<g>
+				<animateTransform attributeName="transform" type="translate" values="0 8;0 8;0 0;0 0;0 -2;0 8" keyTimes="0;0.06;0.13;0.93;0.985;1" keySplines="0 0 1 1;0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="12s" repeatCount="indefinite" />
+				<path d="M285 160 L261 160" stroke="#d4d4dc" stroke-width="1.1" stroke-linecap="round" opacity="0.6" stroke-dasharray="24" stroke-dashoffset="0">
+					<animate attributeName="stroke-dashoffset" values="24;24;0;0;24;24" keyTimes="0;0.08;0.15;0.93;0.985;1" keySplines="0 0 1 1;0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="12s" repeatCount="indefinite" />
+				</path>
+				<text class="quote-shiny-dark" x="50%" y="166" text-anchor="middle" fill="url(#quote-shine-dark)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="18" font-weight="700">
+					<animate attributeName="letter-spacing" values="3;3;0;0;2;3" keyTimes="0;0.06;0.13;0.93;0.985;1" keySplines="0 0 1 1;0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="12s" repeatCount="indefinite" />李白《将进酒》</text>
+				<path d="M435 160 L459 160" stroke="#d4d4dc" stroke-width="1.1" stroke-linecap="round" opacity="0.6" stroke-dasharray="24" stroke-dashoffset="0">
+					<animate attributeName="stroke-dashoffset" values="24;24;0;0;24;24" keyTimes="0;0.08;0.15;0.93;0.985;1" keySplines="0 0 1 1;0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="12s" repeatCount="indefinite" />
+				</path>
+			</g>
+		</g>
 
-		<!-- Light theme wipe overlay with subtle Xuan paper grain -->
+		<!-- Light theme wipe overlay (下句 / second half) with subtle Xuan paper grain -->
 		<g class="theme-light-layer" clip-path="url(#theme-wipe)">
 			<rect width="720" height="280" fill="#ffffff" />
 			<rect width="720" height="280" fill="#ffffff" filter="url(#paper-grain)" opacity="0.035" />
@@ -114,16 +165,38 @@
 					</g>
 				</g>
 			</g>
-			<text text-anchor="middle" fill="url(#quote-shine-light)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="30" font-weight="700">
-			<tspan x="50%" y="122">“山重水复疑无路，柳暗花明又一村。”</tspan>
-			</text>
-			<text x="50%" y="166" text-anchor="middle" fill="url(#quote-shine-light)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="18" font-weight="700" opacity="0.82">- 陆游《游山西村》 -</text>
+			<g class="quote-block" mask="url(#quote-reveal-mask)">
+			<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.08;0.78;0.88;1" dur="6s" repeatCount="indefinite" />
+			<g class="quote-ink-focus" filter="url(#quote-ink-focus)">
+				<g>
+					<animateTransform attributeName="transform" type="translate" values="0 8;0 0;0 0;0 -4;0 8;0 8" keyTimes="0;0.24;0.78;0.88;0.89;1" keySplines="0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+				<text text-anchor="middle" fill="url(#quote-shine-light)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="30" font-weight="700">
+						<animate attributeName="letter-spacing" values="6;0;0;3;6;6" keyTimes="0;0.24;0.78;0.88;0.89;1" keySplines="0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+					<tspan x="50%" y="122">“但愿长醉不复醒”</tspan>
+					</text>
+				</g>
+			</g>
+		</g>
+		<g class="author-block">
+			<animate attributeName="opacity" values="0;0;0.82;0.82;0;0" keyTimes="0;0.06;0.13;0.93;0.985;1" dur="12s" repeatCount="indefinite" />
+			<g>
+				<animateTransform attributeName="transform" type="translate" values="0 8;0 8;0 0;0 0;0 -2;0 8" keyTimes="0;0.06;0.13;0.93;0.985;1" keySplines="0 0 1 1;0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="12s" repeatCount="indefinite" />
+				<path d="M285 160 L261 160" stroke="#27272a" stroke-width="1.1" stroke-linecap="round" opacity="0.6" stroke-dasharray="24" stroke-dashoffset="0">
+					<animate attributeName="stroke-dashoffset" values="24;24;0;0;24;24" keyTimes="0;0.08;0.15;0.93;0.985;1" keySplines="0 0 1 1;0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="12s" repeatCount="indefinite" />
+				</path>
+				<text x="50%" y="166" text-anchor="middle" fill="url(#quote-shine-light)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="18" font-weight="700">
+					<animate attributeName="letter-spacing" values="3;3;0;0;2;3" keyTimes="0;0.06;0.13;0.93;0.985;1" keySplines="0 0 1 1;0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="12s" repeatCount="indefinite" />李白《将进酒》</text>
+				<path d="M435 160 L459 160" stroke="#27272a" stroke-width="1.1" stroke-linecap="round" opacity="0.6" stroke-dasharray="24" stroke-dashoffset="0">
+					<animate attributeName="stroke-dashoffset" values="24;24;0;0;24;24" keyTimes="0;0.08;0.15;0.93;0.985;1" keySplines="0 0 1 1;0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="12s" repeatCount="indefinite" />
+				</path>
+			</g>
+		</g>
 			<rect x="0.5" y="0.5" width="719" height="279" rx="3.5" fill="none" stroke="#e4e4e7" stroke-width="1" />
 		</g>
 
 		<!-- Monochrome layer: auto-inverts cleanly across the Dark/Light diagonal wipe -->
 		<g style="mix-blend-mode: difference">
-			<text x="24" y="36" fill="#ffffff" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="13" font-weight="700" letter-spacing="1.2" opacity="0.55">丙午 · 冬月廿二 · 冬至</text>
+			<text x="24" y="36" fill="#ffffff" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="13" font-weight="700" letter-spacing="1.2" opacity="0.55">丙午 · 冬月廿三 · 冬至</text>
 			<g transform="translate(8 239)">
 				<svg xmlns="http://www.w3.org/2000/svg" width="100" height="40" viewBox="0 0 100 40" overflow="visible" role="img" aria-label="baichu">
 <!-- Stroke ribbons adapted from baiyuechu.dev About section. -->
