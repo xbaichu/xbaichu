@@ -62,22 +62,43 @@ const createQuoteSvg = ({ quote, author }) => {
 		)
 		.join("\n");
 
-	return `<svg width="720" height="${height}" viewBox="0 0 720 ${height}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+	const wipeOffset = 790;
+	const wipeSkew = 64;
+	const wipePath = `M0 0 L${720 + wipeSkew} 0 L720 ${height} L${-wipeSkew} ${height} Z`;
+
+	return `<svg width="720" height="${height}" viewBox="0 0 720 ${height}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" style="isolation: isolate">
 	<title id="title">Random quote</title>
 	<desc id="desc">${escapeXml(`${quote} - ${author}`)}</desc>
 	<style>
 		@media (prefers-reduced-motion: reduce) {
-			.quote-shiny { fill: ${quoteTextColor}; }
-			.quote-glint { display: none; }
+			.quote-shiny-dark { fill: ${quoteTextColor}; }
+			.quote-glint, .theme-light-layer { display: none; }
 		}
 	</style>
 	<defs>
-		<linearGradient id="quote-shine" gradientUnits="userSpaceOnUse" x1="-260" y1="0" x2="0" y2="56">
+		<clipPath id="card-clip">
+			<rect width="720" height="${height}" rx="8" />
+		</clipPath>
+		<clipPath id="theme-wipe">
+			<path d="${wipePath}" transform="translate(-${wipeOffset} 0)">
+				<animateTransform attributeName="transform" type="translate" values="-${wipeOffset} 0;-${wipeOffset} 0;0 0;0 0;${wipeOffset} 0" keyTimes="0;0.42;0.515;0.905;1" keySplines="0 0 1 1;0.65 0 0.35 1;0 0 1 1;0.65 0 0.35 1" calcMode="spline" dur="12s" repeatCount="indefinite" />
+			</path>
+		</clipPath>
+		<linearGradient id="quote-shine-dark" gradientUnits="userSpaceOnUse" x1="-260" y1="0" x2="0" y2="56">
 			<stop offset="0%" stop-color="#d4d4dc" />
 			<stop offset="30%" stop-color="#e6e6ee" />
 			<stop offset="50%" stop-color="#ffffff" />
 			<stop offset="70%" stop-color="#e6e6ee" />
 			<stop offset="100%" stop-color="#d4d4dc" />
+			<animate attributeName="x1" values="-260;-260;740;740" keyTimes="0;0.42;0.78;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+			<animate attributeName="x2" values="0;0;1000;1000" keyTimes="0;0.42;0.78;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
+		</linearGradient>
+		<linearGradient id="quote-shine-light" gradientUnits="userSpaceOnUse" x1="-260" y1="0" x2="0" y2="56">
+			<stop offset="0%" stop-color="#18181b" />
+			<stop offset="30%" stop-color="#3f3f46" />
+			<stop offset="50%" stop-color="#8a8a96" />
+			<stop offset="70%" stop-color="#3f3f46" />
+			<stop offset="100%" stop-color="#18181b" />
 			<animate attributeName="x1" values="-260;-260;740;740" keyTimes="0;0.42;0.78;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
 			<animate attributeName="x2" values="0;0;1000;1000" keyTimes="0;0.42;0.78;1" keySplines="0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
 		</linearGradient>
@@ -101,33 +122,52 @@ const createQuoteSvg = ({ quote, author }) => {
 				<feFuncB type="linear" slope="0.85" />
 			</feComponentTransfer>
 		</filter>
+		<image id="baichu-seal-img" href="${baichuSealDataUri}" width="36" height="36" preserveAspectRatio="xMidYMid meet" />
 	</defs>
-	<rect width="720" height="${height}" rx="8" fill="#000000" />
-	<image href="${baichuSealDataUri}" x="662" y="20" width="36" height="36" filter="url(#seal-tone)" preserveAspectRatio="xMidYMid meet" />
-	<text class="quote-glint" text-anchor="middle" fill="url(#quote-glint-grad)" filter="url(#quote-glow)" font-family="${quoteFontFamily}" font-size="${quoteFontSize}" font-weight="700" opacity="0.75" aria-hidden="true">
+	<g clip-path="url(#card-clip)">
+		<!-- Dark theme base -->
+		<rect width="720" height="${height}" fill="#000000" />
+		<use href="#baichu-seal-img" x="662" y="20" filter="url(#seal-tone)" />
+		<text class="quote-glint" text-anchor="middle" fill="url(#quote-glint-grad)" filter="url(#quote-glow)" font-family="${quoteFontFamily}" font-size="${quoteFontSize}" font-weight="700" opacity="0.75" aria-hidden="true">
 ${quoteLines}
-	</text>
-	<text class="quote-shiny" text-anchor="middle" fill="url(#quote-shine)" font-family="${quoteFontFamily}" font-size="${quoteFontSize}" font-weight="700">
+		</text>
+		<text class="quote-shiny-dark" text-anchor="middle" fill="url(#quote-shine-dark)" font-family="${quoteFontFamily}" font-size="${quoteFontSize}" font-weight="700">
 ${quoteLines}
-	</text>
-	<text class="quote-shiny" x="50%" y="${authorY}" text-anchor="middle" fill="url(#quote-shine)" font-family="${quoteFontFamily}" font-size="18" font-weight="700" opacity="0.88">- 《${escapeXml(author)}》 -</text>
-	<g transform="translate(8 ${height - 41})">
-		${baichuSvg}
-	</g>
-	<!-- Lucide globe and orbit icons; see assets/lucide-LICENSE.txt. -->
-	<g transform="translate(494 ${height - 30})" fill="#ffffff">
-		<g transform="scale(0.666667)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-			<circle cx="12" cy="12" r="10" />
-			<path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-			<path d="M2 12h20" />
+		</text>
+		<text class="quote-shiny-dark" x="50%" y="${authorY}" text-anchor="middle" fill="url(#quote-shine-dark)" font-family="${quoteFontFamily}" font-size="18" font-weight="700" opacity="0.88">- 《${escapeXml(author)}》 -</text>
+
+		<!-- Light theme wipe overlay -->
+		<g class="theme-light-layer" clip-path="url(#theme-wipe)">
+			<rect width="720" height="${height}" fill="#ffffff" />
+			<use href="#baichu-seal-img" x="662" y="20" />
+			<text text-anchor="middle" fill="url(#quote-shine-light)" font-family="${quoteFontFamily}" font-size="${quoteFontSize}" font-weight="700">
+${quoteLines}
+			</text>
+			<text x="50%" y="${authorY}" text-anchor="middle" fill="url(#quote-shine-light)" font-family="${quoteFontFamily}" font-size="18" font-weight="700" opacity="0.82">- 《${escapeXml(author)}》 -</text>
+			<rect x="0.5" y="0.5" width="719" height="${height - 1}" rx="7.5" fill="none" stroke="#e4e4e7" stroke-width="1" />
 		</g>
-		${websiteLabels}
-		<g transform="translate(108 0) scale(0.666667)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-			<path d="M20.341 6.484A10 10 0 0 1 10.266 21.85" />
-			<path d="M3.659 17.516A10 10 0 0 1 13.74 2.152" />
-			<circle cx="12" cy="12" r="3" />
-			<circle cx="19" cy="5" r="2" />
-			<circle cx="5" cy="19" r="2" />
+
+		<!-- Monochrome signature, brush, and footer links auto-invert cleanly across the wipe -->
+		<g style="mix-blend-mode: difference">
+			<g transform="translate(8 ${height - 41})">
+				${baichuSvg}
+			</g>
+			<!-- Lucide globe and orbit icons; see assets/lucide-LICENSE.txt. -->
+			<g transform="translate(494 ${height - 30})" fill="#ffffff">
+				<g transform="scale(0.666667)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<circle cx="12" cy="12" r="10" />
+					<path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+					<path d="M2 12h20" />
+				</g>
+				${websiteLabels}
+				<g transform="translate(108 0) scale(0.666667)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M20.341 6.484A10 10 0 0 1 10.266 21.85" />
+					<path d="M3.659 17.516A10 10 0 0 1 13.74 2.152" />
+					<circle cx="12" cy="12" r="3" />
+					<circle cx="19" cy="5" r="2" />
+					<circle cx="5" cy="19" r="2" />
+				</g>
+			</g>
 		</g>
 	</g>
 </svg>
