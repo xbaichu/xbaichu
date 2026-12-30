@@ -1,8 +1,11 @@
 import { readFileSync, writeFileSync } from "node:fs";
 const readSource = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
+const readDataUri = (name, mime) =>
+	`data:${mime};base64,${readFileSync(new URL(name, import.meta.url)).toString("base64")}`;
 const quoteSvgPath = new URL("quote.svg", import.meta.url);
 const websiteLabels = readSource("assets/website-labels.svg").trim();
 const baichuSvg = readSource("assets/baichu.svg").trim();
+const baichuSealDataUri = readDataUri("assets/baichu-seal.png", "image/png");
 const quoteFontFamily = "KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif";
 const quoteTextColor = "#ffffff";
 const quoteFontSize = 30;
@@ -90,8 +93,17 @@ const createQuoteSvg = ({ quote, author }) => {
 		<filter id="quote-glow" x="-10%" y="-40%" width="120%" height="180%">
 			<feGaussianBlur stdDeviation="2.6" />
 		</filter>
+		<filter id="seal-tone" color-interpolation-filters="sRGB">
+			<feColorMatrix type="saturate" values="0.75" />
+			<feComponentTransfer>
+				<feFuncR type="linear" slope="0.85" />
+				<feFuncG type="linear" slope="0.85" />
+				<feFuncB type="linear" slope="0.85" />
+			</feComponentTransfer>
+		</filter>
 	</defs>
 	<rect width="720" height="${height}" rx="8" fill="#000000" />
+	<image href="${baichuSealDataUri}" x="662" y="20" width="36" height="36" filter="url(#seal-tone)" preserveAspectRatio="xMidYMid meet" />
 	<text class="quote-glint" text-anchor="middle" fill="url(#quote-glint-grad)" filter="url(#quote-glow)" font-family="${quoteFontFamily}" font-size="${quoteFontSize}" font-weight="700" opacity="0.75" aria-hidden="true">
 ${quoteLines}
 	</text>
