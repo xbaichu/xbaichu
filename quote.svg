@@ -1,6 +1,6 @@
 <svg width="720" height="280" viewBox="0 0 720 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" style="isolation: isolate">
 	<title id="title">Random quote</title>
-	<desc id="desc">“纸上得来终觉浅，绝知此事要躬行。” - 陆游《冬夜读书示子聿》</desc>
+	<desc id="desc">“己所不欲，勿施于人。” - 孔子《论语》</desc>
 	<style>
 		@media (prefers-reduced-motion: reduce) {
 			.quote-shiny-dark { fill: #ffffff; }
@@ -114,15 +114,15 @@
 					<animateTransform attributeName="transform" type="translate" values="0 8;0 0;0 0;0 -4;0 8;0 8" keyTimes="0;0.24;0.78;0.88;0.89;1" keySplines="0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
 				<text class="quote-glint" text-anchor="middle" fill="url(#quote-glint-grad)" filter="url(#quote-glow)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="30" font-weight="700" opacity="0.75" aria-hidden="true">
 					<animate attributeName="letter-spacing" values="6;0;0;3;6;6" keyTimes="0;0.24;0.78;0.88;0.89;1" keySplines="0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
-					<tspan x="50%" y="122">“纸上得来终觉浅”</tspan>
+					<tspan x="50%" y="122">“己所不欲”</tspan>
 				</text>
 				<text class="quote-reveal-flash" text-anchor="middle" fill="url(#quote-reveal-spark)" filter="url(#quote-glow)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="30" font-weight="700" opacity="0.9" aria-hidden="true">
 					<animate attributeName="letter-spacing" values="6;0;0;3;6;6" keyTimes="0;0.24;0.78;0.88;0.89;1" keySplines="0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
-					<tspan x="50%" y="122">“纸上得来终觉浅”</tspan>
+					<tspan x="50%" y="122">“己所不欲”</tspan>
 				</text>
 				<text class="quote-shiny-dark" text-anchor="middle" fill="url(#quote-shine-dark)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="30" font-weight="700">
 						<animate attributeName="letter-spacing" values="6;0;0;3;6;6" keyTimes="0;0.24;0.78;0.88;0.89;1" keySplines="0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
-					<tspan x="50%" y="122">“纸上得来终觉浅”</tspan>
+					<tspan x="50%" y="122">“己所不欲”</tspan>
 					</text>
 				</g>
 			</g>
@@ -131,12 +131,12 @@
 			<animate attributeName="opacity" values="0;0;0.88;0.88;0;0" keyTimes="0;0.06;0.13;0.93;0.985;1" dur="12s" repeatCount="indefinite" />
 			<g>
 				<animateTransform attributeName="transform" type="translate" values="0 8;0 8;0 0;0 0;0 -2;0 8" keyTimes="0;0.06;0.13;0.93;0.985;1" keySplines="0 0 1 1;0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="12s" repeatCount="indefinite" />
-				<path d="M249 160 L225 160" stroke="#d4d4dc" stroke-width="1.1" stroke-linecap="round" opacity="0.6" stroke-dasharray="24" stroke-dashoffset="0">
+				<path d="M294 160 L270 160" stroke="#d4d4dc" stroke-width="1.1" stroke-linecap="round" opacity="0.6" stroke-dasharray="24" stroke-dashoffset="0">
 					<animate attributeName="stroke-dashoffset" values="24;24;0;0;24;24" keyTimes="0;0.08;0.15;0.93;0.985;1" keySplines="0 0 1 1;0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="12s" repeatCount="indefinite" />
 				</path>
 				<text class="quote-shiny-dark" x="50%" y="166" text-anchor="middle" fill="url(#quote-shine-dark)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="18" font-weight="700">
-					<animate attributeName="letter-spacing" values="3;3;0;0;2;3" keyTimes="0;0.06;0.13;0.93;0.985;1" keySplines="0 0 1 1;0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="12s" repeatCount="indefinite" />陆游《冬夜读书示子聿》</text>
-				<path d="M471 160 L495 160" stroke="#d4d4dc" stroke-width="1.1" stroke-linecap="round" opacity="0.6" stroke-dasharray="24" stroke-dashoffset="0">
+					<animate attributeName="letter-spacing" values="3;3;0;0;2;3" keyTimes="0;0.06;0.13;0.93;0.985;1" keySplines="0 0 1 1;0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="12s" repeatCount="indefinite" />孔子《论语》</text>
+				<path d="M426 160 L450 160" stroke="#d4d4dc" stroke-width="1.1" stroke-linecap="round" opacity="0.6" stroke-dasharray="24" stroke-dashoffset="0">
 					<animate attributeName="stroke-dashoffset" values="24;24;0;0;24;24" keyTimes="0;0.08;0.15;0.93;0.985;1" keySplines="0 0 1 1;0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="12s" repeatCount="indefinite" />
 				</path>
 			</g>
@@ -172,7 +172,7 @@
 					<animateTransform attributeName="transform" type="translate" values="0 8;0 0;0 0;0 -4;0 8;0 8" keyTimes="0;0.24;0.78;0.88;0.89;1" keySplines="0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
 				<text text-anchor="middle" fill="url(#quote-shine-light)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="30" font-weight="700">
 						<animate attributeName="letter-spacing" values="6;0;0;3;6;6" keyTimes="0;0.24;0.78;0.88;0.89;1" keySplines="0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1;0 0 1 1" calcMode="spline" dur="6s" repeatCount="indefinite" />
-					<tspan x="50%" y="122">“绝知此事要躬行”</tspan>
+					<tspan x="50%" y="122">“勿施于人”</tspan>
 					</text>
 				</g>
 			</g>
@@ -181,12 +181,12 @@
 			<animate attributeName="opacity" values="0;0;0.82;0.82;0;0" keyTimes="0;0.06;0.13;0.93;0.985;1" dur="12s" repeatCount="indefinite" />
 			<g>
 				<animateTransform attributeName="transform" type="translate" values="0 8;0 8;0 0;0 0;0 -2;0 8" keyTimes="0;0.06;0.13;0.93;0.985;1" keySplines="0 0 1 1;0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="12s" repeatCount="indefinite" />
-				<path d="M249 160 L225 160" stroke="#27272a" stroke-width="1.1" stroke-linecap="round" opacity="0.6" stroke-dasharray="24" stroke-dashoffset="0">
+				<path d="M294 160 L270 160" stroke="#27272a" stroke-width="1.1" stroke-linecap="round" opacity="0.6" stroke-dasharray="24" stroke-dashoffset="0">
 					<animate attributeName="stroke-dashoffset" values="24;24;0;0;24;24" keyTimes="0;0.08;0.15;0.93;0.985;1" keySplines="0 0 1 1;0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="12s" repeatCount="indefinite" />
 				</path>
 				<text x="50%" y="166" text-anchor="middle" fill="url(#quote-shine-light)" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="18" font-weight="700">
-					<animate attributeName="letter-spacing" values="3;3;0;0;2;3" keyTimes="0;0.06;0.13;0.93;0.985;1" keySplines="0 0 1 1;0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="12s" repeatCount="indefinite" />陆游《冬夜读书示子聿》</text>
-				<path d="M471 160 L495 160" stroke="#27272a" stroke-width="1.1" stroke-linecap="round" opacity="0.6" stroke-dasharray="24" stroke-dashoffset="0">
+					<animate attributeName="letter-spacing" values="3;3;0;0;2;3" keyTimes="0;0.06;0.13;0.93;0.985;1" keySplines="0 0 1 1;0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="12s" repeatCount="indefinite" />孔子《论语》</text>
+				<path d="M426 160 L450 160" stroke="#27272a" stroke-width="1.1" stroke-linecap="round" opacity="0.6" stroke-dasharray="24" stroke-dashoffset="0">
 					<animate attributeName="stroke-dashoffset" values="24;24;0;0;24;24" keyTimes="0;0.08;0.15;0.93;0.985;1" keySplines="0 0 1 1;0.22 1 0.36 1;0 0 1 1;0.4 0 0.2 1;0 0 1 1" calcMode="spline" dur="12s" repeatCount="indefinite" />
 				</path>
 			</g>
@@ -196,7 +196,7 @@
 
 		<!-- Monochrome layer: auto-inverts cleanly across the Dark/Light diagonal wipe -->
 		<g style="mix-blend-mode: difference">
-			<text x="24" y="36" fill="#ffffff" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="13" font-weight="700" letter-spacing="1.2" opacity="0.55">丙午 · 冬月廿四 · 冬至</text>
+			<text x="24" y="36" fill="#ffffff" font-family="KaiTi, STKaiti, 'Noto Serif CJK SC', 'Noto Serif SC', serif" font-size="13" font-weight="700" letter-spacing="1.2" opacity="0.55">丙午 · 冬月廿五 · 冬至</text>
 			<g transform="translate(8 239)">
 				<svg xmlns="http://www.w3.org/2000/svg" width="100" height="40" viewBox="0 0 100 40" overflow="visible" role="img" aria-label="baichu">
 <!-- Stroke ribbons adapted from baiyuechu.dev About section. -->
